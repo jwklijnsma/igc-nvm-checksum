@@ -1,0 +1,84 @@
+# igc-nvm-checksum documentation - built with Zensical (https://zensical.org), same design as shift-mox
+#   pip install -r requirements-docs.txt
+#   zensical serve            # preview on http://localhost:8000
+#   zensical build --strict   # what CI runs
+
+[project]
+site_name = "igc-nvm-checksum"
+site_description = "DKMS workaround for Intel i225/i226 NICs that fail with 'The NVM Checksum Is Not Valid' - survives kernel upgrades"
+site_url = "https://jwklijnsma.github.io/igc-nvm-checksum/"
+repo_url = "https://github.com/jwklijnsma/igc-nvm-checksum"
+repo_name = "jwklijnsma/igc-nvm-checksum"
+edit_uri = "edit/main/docs/"
+copyright = "igc-nvm-checksum - disables a hardware sanity check; a firmware fix is the real fix"
+nav = [
+  { "Home" = "index.md" },
+  { "Getting started" = [
+    { "Quick start" = "quickstart.md" },
+    { "Offline use" = "offline.md" },
+    { "Supported systems" = "supported.md" },
+  ] },
+  { "How it works" = "how-it-works.md" },
+  { "Troubleshooting" = [
+    { "Common problems" = "troubleshooting.md" },
+    { "Broken apt" = "broken-apt.md" },
+    { "Reboot errors" = "reboot.md" },
+    { "Module not found" = "module-not-found.md" },
+  ] },
+  { "Reference" = [
+    { "Placeholder MAC address" = "mac.md" },
+    { "Notes" = "notes.md" },
+    { "Tests" = "tests.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.action.edit",
+  "content.code.annotate",
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "search.highlight",
+]
+
+[project.theme.icon]
+logo = "material/ethernet"
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "blue"
+accent = "deep orange"
+toggle.icon = "material/weather-night"
+toggle.name = "Dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "blue"
+accent = "deep orange"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.snippets = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
