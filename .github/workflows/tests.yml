@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   pytest:
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","projects"]') }}
+    runs-on: ubuntu-latest  # needs sudo; gh-runner jobs run without root
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
