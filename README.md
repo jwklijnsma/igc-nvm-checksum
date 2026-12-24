@@ -62,6 +62,18 @@ This installs only the packages from the bundle that are missing or older (it ne
 
 ## How it works
 
+```mermaid
+flowchart TD
+  k([Installer run,<br>or a new kernel installed]) --> dkms[DKMS build for that kernel]
+  ensure[igc-nvmfix-ensure<br>APT hook and boot service] -. "headers and a build for<br>every installed kernel" .-> dkms
+  dkms --> fetch[Fetch the igc source<br>for that kernel version]
+  fetch --> patch[Turn the fatal NVM checksum<br>check into a warning]
+  patch --> build[Build with the upstream<br>igc Makefile]
+  build -- "ok" --> inst["Install into updates/dkms<br>(wins over the stock driver)"]
+  build -- "a step fails<br>on a new kernel" --> fb[Install the stock igc driver<br>and log FALLBACK]
+  inst --> load[Update the initramfs<br>and reload igc]
+```
+
 1. Installs `dkms`, build tools, headers for the running kernel, and a **headers metapackage** (`proxmox-default-headers` on Proxmox VE, `linux-headers-<flavour>` on Debian/Ubuntu) so headers for future kernels arrive automatically.
 2. Writes a DKMS source tree to `/usr/src/igc-nvmfix-<version>/`.
 3. On every DKMS build (now, and automatically from the kernel postinst hook on upgrades) the `PRE_BUILD` step:
